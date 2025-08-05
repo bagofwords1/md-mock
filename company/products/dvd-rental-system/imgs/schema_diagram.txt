@@ -1,0 +1,39 @@
+ASCII Database Schema Diagram - DVDRental
+
+    ┌─────────────┐    ┌─────────────┐    ┌─────────────┐
+    │   customer  │    │   rental    │    │  inventory  │
+    │─────────────│    │─────────────│    │─────────────│
+    │customer_id  │◄──►│customer_id  │    │inventory_id │
+    │store_id     │    │inventory_id │◄──►│film_id      │
+    │first_name   │    │rental_date  │    │store_id     │
+    │last_name    │    │return_date  │    └─────────────┘
+    │email        │    │staff_id     │           │
+    │address_id   │    └─────────────┘           │
+    └─────────────┘            │                 │
+                               │                 │
+    ┌─────────────┐            │    ┌─────────────┐
+    │   payment   │            │    │    film     │
+    │─────────────│            │    │─────────────│
+    │payment_id   │            │    │film_id      │
+    │customer_id  │◄───────────┘    │title        │
+    │staff_id     │                 │description  │
+    │rental_id    │◄─────────────────│release_year │
+    │amount       │                 │rental_rate  │
+    │payment_date │                 │length       │
+    └─────────────┘                 │rating       │
+                                    └─────────────┘
+                                           │
+    ┌─────────────┐    ┌─────────────┐    │
+    │  category   │    │film_category│    │
+    │─────────────│    │─────────────│    │
+    │category_id  │◄──►│category_id  │    │
+    │name         │    │film_id      │◄───┘
+    └─────────────┘    └─────────────┘
+
+Primary relationships:
+- customer → rental (1:many)
+- rental → payment (1:many) 
+- inventory → rental (1:many)
+- film → inventory (1:many)
+- film → film_category (many:many)
+- category → film_category (many:many)

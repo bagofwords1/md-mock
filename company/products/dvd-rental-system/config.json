@@ -1,0 +1,9 @@
+# FlixRental Configuration
+api_version: "v2.3.1"
+database:
+  host: "localhost"
+  port: 5432
+  name: "dvdrental"
+analytics:
+  refresh_interval: "15m"
+  batch_size: 1000
